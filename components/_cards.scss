@@ -1,0 +1,96 @@
+body {
+  margin: 0;
+  padding: 0;
+}
+.people {
+  padding-top: 30px;
+  --columns: 2;
+
+  display: grid;
+  grid-template-columns: repeat(var(--columns) $card-width);
+  row-gap: 30px;
+  column-gap: 40px;
+  justify-content: center;
+  align-items: center;
+
+  transition: all 0s; 
+  
+  transform: none; 
+  z-index: 1;
+
+}
+
+.person {
+  width: $card-width;
+  height: $card-height;
+  position: relative;
+  z-index: 1;
+
+.photo {
+  width: $photo-width;
+  height: $photo-height;
+  border-radius: 200;
+  padding-bottom: 8px;
+
+.rank {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: $rank-width;
+  height: $rank-height;
+  background-color: $rank-background;
+  border-radius: 200;
+  color: $rank-color;
+  font-size: $rank-fond-size;
+  line-height: $rank-fond-height;
+  font-weight: $rank-fond-weight;
+}
+}
+
+.details{
+  .name {
+  height: $name-height;
+  font-size: $name-fond-size;
+  line-height: $name-fond-height;
+  font-weight: $name-fond-weight;
+  color: $name-color;
+  }
+  .extra {
+    padding-top: 9px;
+  color: $extra-color;
+  font-size: $extra-fond-size;
+  font-weight: $extra-fond-weight;
+  line-height: $extra-fond-height;
+
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  }
+}
+
+&:hover {
+  transition: transform 1s ease-out; 
+
+z-index: 10;
+height: $card-height-s;
+width: $card-width-s;
+background-color: $card-background-s;
+
+transform: scale($card-width-th, $card-height-th);
+.details .extra {
+      opacity: 1;
+      max-height: $extra-height;
+
+}
+}
+
+
+
+
+
+@media (min-width: 1000px) {
+.people {
+   --columns: 4;
+}
+}
